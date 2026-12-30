@@ -84,7 +84,7 @@ def overview(results, out):
         axis.grid(alpha=0.25)
         axis.spines[["top", "right"]].set_visible(False)
     figure.tight_layout()
-    figure.savefig(out, dpi=120)
+    figure.savefig(out, dpi=120, metadata={"Software": None})
 
 
 RENDERED = ("nerf", "nerf-no-encoding", "nerf-no-direction", "hash", "hash-white-background")       # the columns of renders.png
@@ -113,7 +113,7 @@ def renders(models, data, device, out, shown=(2, 9)):
             if column == 0:
                 axis.set_ylabel("distance" if is_depth else f"unseen view {row + 1}", fontsize=9)
     figure.tight_layout()
-    figure.savefig(out, dpi=130)
+    figure.savefig(out, dpi=130, metadata={"Software": None})
 
 
 def turntable(model, device, out, size=120, frames=40):
